@@ -1,6 +1,9 @@
 class Solution:
     def multiply(self, num1: str, num2: str) -> str:
 
+        if num1 == "0" or num2 == "0":
+            return "0"
+
         offset = 48
         # num1 as the longer one goes on top
         if len(num2) > len(num1):
@@ -33,24 +36,13 @@ class Solution:
             if carry > 0:
                 acc_row = [carry] + acc_row
 
+        return "".join([str(x) for x in acc_row])
+
 
 
 curr_row = [1, 2, 3]
-acc_row = [9, 9]
+acc_row = [1, 1]
 
-# add curr_row to acc_row
-# pad with zeroes so that lengths are the same
-if len(acc_row) < len(curr_row):
-    acc_row = [0] * (len(curr_row) - len(acc_row)) + acc_row
-elif len(curr_row) < len(acc_row):
-    curr_row = [0] * (len(acc_row) - len(curr_row)) + curr_row
-
-carry = 0
-for k in range(1, len(acc_row) + 1):
-    carry, val = divmod(acc_row[-k] + curr_row[-k] + carry, 10)
-    acc_row[-k] = val
-if carry > 0:
-    acc_row = [carry] + acc_row
-
-
-print(acc_row)
+s = Solution()
+# print(s.multiply("12", "10"))
+print(s.multiply("0", "9133"))
