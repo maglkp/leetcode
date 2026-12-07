@@ -1,3 +1,5 @@
+# how many sequences can you get by moving one card to the left
+
 import sys
 from collections import defaultdict
 
