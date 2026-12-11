@@ -17,6 +17,28 @@ class Solution:
             self.permute_rec(solutions, items[:i] + items[i + 1:], acc + [items[i]], k)
 
 
-nums = [1, 2, 3]
-s = Solution()
-print(s.permute(nums))
+# nums = [1, 2, 3]
+# s = Solution()
+# print(s.permute(nums))
+
+
+def permutations(nums):
+    result = []
+
+    def backtrack(start):
+        if start == len(nums):
+            result.append(nums.copy())
+            return
+
+        for i in range(start, len(nums)):
+            nums[start], nums[i] = nums[i], nums[start]
+
+            backtrack(start + 1)
+
+            nums[start], nums[i] = nums[i], nums[start]  # undo swap
+
+    backtrack(0)
+    return result
+
+
+print(permutations([1, 2, 3]))
